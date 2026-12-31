@@ -48,12 +48,12 @@ export const projects: Project[] = [
     technologies: 'Kubernetes, PostgreSQL, Linux cgroups',
   },
   {
-    title: 'Central bank payments platform on bare metal',
-    context: 'Regional payments programme',
+    title: 'Payments clearing platform on bare metal',
+    context: 'Regulated payments programme',
     description:
-      'Deployed and operated the multi-cluster K3s platform behind national clearing systems, with hardware load balancing and TLS-secured GitOps through ArgoCD and Istio.',
+      'Deployed and operated the multi-cluster K3s platform behind regional clearing systems, with hardware load balancing and TLS-secured GitOps through ArgoCD and Istio.',
     highlights: [
-      'Tested message broker high availability across 3-master/3-slave and 1-master/1-slave topologies to choose the production setup.',
+      'Tested ActiveMQ Artemis high availability across 3-master/3-slave and 1-master/1-slave topologies to choose the production setup.',
       'Implemented ISO 20022 message signing and owned the participant certificate lifecycle end to end.',
       'Wrote the 2,600-line deployment and operations manual.',
     ],
@@ -66,6 +66,6 @@ export const projects: Project[] = [
     description:
       'Built a multi-tenant SFTP platform with chroot isolation, SFTP-only accounts, encryption in transit and at rest, automated ingestion and an onboarding runbook.',
     outcome: 'Partners exchange files without access to anything else.',
-    technologies: 'OpenSSH, cloud object storage',
+    technologies: 'OpenSSH, Object storage',
   },
 ];

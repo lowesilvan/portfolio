@@ -157,6 +157,31 @@ svg {
   }
 }
 
+@media print {
+  .skip-link {
+    display: none;
+  }
+
+  body {
+    font-size: 10.5px;
+  }
+
+  .page {
+    background: none;
+    padding: 0;
+  }
+
+  .panel {
+    box-shadow: none;
+    padding: 0.5rem 0;
+    border-top: 1px solid #ccc;
+  }
+
+  .panel + .panel {
+    margin-top: 0.4rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn {
     transition: none;

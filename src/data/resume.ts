@@ -1,3 +1,6 @@
+export const summary =
+  'Senior DevOps engineer with 5+ years running production Kubernetes platforms across SaaS and regulated payments. Track record of ending deployment-related outages for 20+ months, cutting cloud infrastructure spend by about 35%, and speeding up incident response through GitOps, automation and centralised observability.';
+
 export interface Job {
   dates: string;
   role: string;
@@ -18,21 +21,21 @@ export const jobs: Job[] = [
       'Standardised OpenTelemetry-based observability for faster incident diagnosis.',
       'Designed a security monitoring (SIEM) platform and optimised its log ingestion and retention costs.',
       'Built a secure multi-tenant SFTP platform for partner file exchange.',
-      'Led cloud cost optimisation, reducing infrastructure spend by about 35% through rightsizing, leaner images, billing alerts and cleanup.',
+      'Optimised cloud costs, reducing infrastructure spend by about 35% through rightsizing, leaner images, billing alerts and cleanup.',
     ],
   },
   {
     dates: 'Aug 2023 - May 2026',
     role: 'Implementation Engineer',
-    company: 'ProgressSoft, central bank payments programme',
+    company: 'ProgressSoft, regulated payments programme',
     location: 'Cameroon',
     points: [
       'Deployed and operated a bare-metal, multi-cluster Kubernetes platform with hardware load balancing, a service mesh and GitOps.',
       'Wrote the 2,600-line production deployment and operations manual.',
-      'Tested message broker high availability across several topologies to choose the production setup.',
+      'Configured ActiveMQ Artemis high availability across several topologies to choose the production setup.',
       'Ran load and performance testing for systems processing 400M+ transactions a year.',
       'Implemented TLS multi-tenant messaging and ISO 20022 message signing; owned the participant certificate lifecycle.',
-      'Investigated ACH clearing incidents and fixed production defects, including a billing-service memory leak.',
+      'Investigated clearing incidents, built diagnostic tooling and fixed production defects.',
     ],
   },
   {
@@ -41,7 +44,7 @@ export const jobs: Job[] = [
     company: 'Camsol Technologies UG',
     location: 'Baden-Württemberg, remote',
     points: [
-      'Containerised a monolith into microservices and ran them on a container cluster.',
+      'Containerised a monolith into microservices and ran them on Docker Swarm.',
       'Automated delivery pipelines, significantly speeding up deployments.',
       'Wrote data migrations with pre-flight health checks and rollback.',
       'Introduced CDN and caching, and standardised the Git branching workflow.',
