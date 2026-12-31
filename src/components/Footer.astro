@@ -1,0 +1,58 @@
+---
+import SocialLinks from './SocialLinks.astro';
+import { profile } from '../data/profile';
+---
+
+<footer class="footer">
+  <div class="columns">
+    <div>
+      <p class="label">Email</p>
+      <a href={`mailto:${profile.email}`}>{profile.email}</a>
+    </div>
+    <div>
+      <p class="label">Follow</p>
+      <SocialLinks />
+    </div>
+  </div>
+  <p class="copy">
+    &copy; {new Date().getFullYear()} {profile.name}. Built with Astro and deployed by GitHub
+    Actions.{' '}
+    <a href="https://github.com/lowesilvan/portfolio">Source</a>
+  </p>
+</footer>
+
+<style>
+  .footer {
+    padding: 1.5rem 16px;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  .columns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 1.5rem;
+  }
+
+  .columns > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .label {
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .columns a {
+    color: inherit;
+  }
+
+  .copy {
+    margin-top: 1.25rem;
+    font-size: 0.75rem;
+  }
+</style>

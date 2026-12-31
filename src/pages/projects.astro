@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeading from '../components/PageHeading.astro';
+import { profile } from '../data/profile';
+import { projects } from '../data/projects';
+---
+
+<Base
+  title="Projects"
+  description="Selected platform, security and reliability work by Lowe Mbonda: GitOps and canary releases, a Sentinel SIEM, Kubernetes under code, and a central bank payments platform."
+>
+  <section class="page">
+    <div class="page-inner">
+      <div class="page-intro">
+        <PageHeading title="Projects" />
+        <p>Platform and reliability work from production. More code on <a href={profile.github}>my GitHub page</a>.</p>
+      </div>
+
+      {
+        projects.map((p) => (
+          <article class="panel project">
+            <div class="details">
+              <h2>{p.title}</h2>
+              <p class="context">{p.context}</p>
+              <h3 class="underline-heading">Description</h3>
+              <p>{p.description}</p>
+              {p.highlights && (
+                <ul class="bullets">
+                  {p.highlights.map((h) => (
+                    <li>{h}</li>
+                  ))}
+                </ul>
+              )}
+              <h3 class="underline-heading">Technologies</h3>
+              <p>{p.technologies}</p>
+            </div>
+            <aside class="outcome" aria-label="Outcome">
+              <span class="square" />
+              <p>{p.outcome}</p>
+            </aside>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .project {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 1.5rem 2rem;
+    font-size: 13px;
+  }
+
+  h2 {
+    color: var(--blue);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .context {
+    margin-top: 0.25rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .details > p,
+  .details > ul {
+    margin-top: 0.5rem;
+  }
+
+  .outcome {
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    background: var(--beige-light);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .outcome .square {
+    width: 14px;
+    height: 14px;
+  }
+
+  @media (max-width: 720px) {
+    .project {
+      grid-template-columns: 1fr;
+      font-size: 14px;
+    }
+
+    .outcome {
+      padding: 1rem 1.25rem;
+    }
+  }
+</style>

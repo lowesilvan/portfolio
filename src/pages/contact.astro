@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHeading from '../components/PageHeading.astro';
+import { profile } from '../data/profile';
+
+const cv = `${import.meta.env.BASE_URL}/${profile.cvFile}`;
+const channels = [
+  { icon: 'envelope', label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
+  { icon: 'linkedin', label: 'LinkedIn', value: 'in/lowesilvan', href: profile.linkedin },
+  { icon: 'github', label: 'GitHub', value: 'lowesilvan', href: profile.github },
+] as const;
+---
+
+<Base title="Contact" description="Get in touch with Lowe Mbonda by email or LinkedIn.">
+  <section class="page">
+    <div class="page-inner">
+      <div class="page-intro">
+        <PageHeading title="Contact me" />
+        <p>Building a platform, improving reliability or optimizing cloud costs? Email me or reach out on LinkedIn.</p>
+      </div>
+
+      <div class="panel contact">
+        <ul>
+          {
+            channels.map((c) => (
+              <li>
+                <Icon name={c.icon} size={22} />
+                <span class="label">{c.label}</span>
+                <a href={c.href}>{c.value}</a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href={`mailto:${profile.email}`}>Send an email</a>
+          <a class="btn btn-outline" href={cv} download>Download CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  ul {
+    display: grid;
+    gap: 1.25rem;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 22px 6rem 1fr;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .label {
+    font-weight: 600;
+  }
+
+  li a {
+    overflow-wrap: anywhere;
+    color: var(--ink);
+  }
+
+  li a:hover {
+    color: var(--blue);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 420px) {
+    li {
+      grid-template-columns: 22px 1fr;
+    }
+
+    li a {
+      grid-column: 2;
+    }
+
+    .actions .btn {
+      flex: 1;
+    }
+  }
+</style>

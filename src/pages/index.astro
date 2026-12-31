@@ -1,337 +1,230 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { profile, typedRoles } from '../data/profile';
 import me from '../assets/me.webp';
 
-const cv = `${import.meta.env.BASE_URL}/lowe-mbonda-cv.pdf`;
-const email = 'lowesilvan@gmail.com';
-
-const title = 'Lowe Mbonda, Senior DevOps Engineer';
-const description =
-  'Senior DevOps engineer building and running Kubernetes platforms on GCP, Hetzner and bare metal: GitOps, canary releases, observability and security monitoring.';
+const base = import.meta.env.BASE_URL;
+const [firstName, lastName] = profile.name.split(' ');
 
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Lowe Mbonda',
-  jobTitle: 'Senior DevOps Engineer',
-  email: `mailto:${email}`,
+  name: profile.name,
+  jobTitle: profile.role,
+  email: `mailto:${profile.email}`,
   url: 'https://lowesilvan.github.io/portfolio/',
-  sameAs: ['https://github.com/lowesilvan', 'https://www.linkedin.com/in/lowesilvan/'],
+  sameAs: [profile.github, profile.linkedin],
   alumniOf: 'University of Buea',
   knowsLanguage: ['English', 'French'],
 };
-
-const impact = [
-  {
-    figure: '20+ months',
-    text: 'without a deployment-related outage, after moving releases to GitOps and canary rollouts.',
-  },
-  {
-    figure: 'About 35%',
-    text: 'cut from cloud infrastructure spend through rightsizing, leaner images, billing alerts and steady cleanup.',
-  },
-  {
-    figure: '400M+',
-    text: 'transactions a year on the central bank payments platform I deployed, load-tested and operated.',
-  },
-];
-
-const cases = [
-  {
-    title: 'Releases that stopped causing outages',
-    where: 'Repareo, SaaS for car repair booking',
-    body: 'I moved service deployments to GitOps with ArgoCD and put the risky ones behind Argo Rollouts canaries, so a new version takes a slice of traffic first and only gets promoted when it behaves.',
-    result: 'No deployment-related outage for more than 20 months.',
-    stack: 'ArgoCD, Argo Rollouts, Helm, GitHub Actions, GKE, K3s',
-  },
-  {
-    title: 'A security monitoring platform from zero',
-    where: 'Repareo',
-    body: 'There was no central place to see what was happening on our servers. I designed a Microsoft Sentinel SIEM and onboarded the cloud VMs, the batch job hosts and the Kubernetes cluster through Azure Arc and Container Insights.',
-    points: [
-      'Trimmed noisy syslog and container logs at ingestion so the bill tracks signal, not volume.',
-      'Replaced static error thresholds with spike-based detection that fires on real changes.',
-    ],
-    stack: 'Microsoft Sentinel, Azure Monitor Agent, Azure Arc, Container Insights, KQL',
-  },
-  {
-    title: 'Bringing a hand-built production cluster under code',
-    where: 'Repareo, self-managed K3s on Hetzner Cloud',
-    body: 'The production cluster had grown by hand. I pinned Ansible variables to its live state and ran the playbooks from CI in check mode on every push until they reported zero drift, then added a gated apply path. Cloud resources come from Terraform, and Ansible no longer runs from anyone\'s laptop.',
-    result: 'Production reached zero drift without touching running workloads, so upgrades now go through code review.',
-    stack: 'Terraform HCP, Ansible, K3s, Cilium, Traefik, GitHub Actions',
-  },
-  {
-    title: 'Taking the disk out of a workflow platform',
-    where: 'Repareo, n8n automation platform',
-    body: 'A stalled block volume took our n8n instance down, because the pod depended on it. I made n8n stateless: binary data moved into managed Postgres, pods run on ephemeral storage, and the volume is gone.',
-    points: [
-      'Later traced failing JavaScript tasks to a 200m CPU limit shared by two task runners, then audited CPU throttling across all 125 containers in the cluster to find other services sized the same way.',
-    ],
-    stack: 'Kubernetes, n8n, PostgreSQL (Neon), Linux cgroups',
-  },
-  {
-    title: 'A central bank payments platform on bare metal',
-    where: 'ProgressSoft, BEAC SYSTAC2 programme, Cameroon',
-    body: 'National clearing systems for the CEMAC region run on infrastructure that cannot go down. I deployed and operated the multi-cluster K3s platform behind them, with F5 load balancing and TLS-secured GitOps through ArgoCD and Istio.',
-    points: [
-      'Tested ActiveMQ Artemis high availability across 3-master/3-slave and 1-master/1-slave topologies to choose the production setup.',
-      'Implemented ISO 20022 message signing and owned the participant certificate lifecycle end to end.',
-      'Load-tested for 400M+ transactions a year and wrote the 2,600-line deployment and operations manual.',
-    ],
-    stack: 'K3s, Istio, ArgoCD, F5, ActiveMQ Artemis, Oracle RAC, PKI, SigNoz',
-  },
-  {
-    title: 'Secure file exchange for partners',
-    where: 'Repareo, GCP',
-    body: 'Partners needed to drop files for us without getting access to anything else. I built a multi-tenant SFTP platform with chroot isolation, SFTP-only accounts, encryption in transit and at rest, automated ingestion and an onboarding runbook.',
-    stack: 'GCP, OpenSSH, Cloud Storage, Terraform',
-  },
-];
-
-const jobs = [
-  {
-    role: 'DevOps Engineer',
-    org: 'Repareo GmbH, Munich (remote)',
-    dates: 'Sep 2023 to present',
-    points: [
-      'Provision GKE and K3s clusters with Terraform HCP and deploy services through GitOps.',
-      'Standardised OpenTelemetry tracing and metrics into SigNoz for faster incident diagnosis.',
-      'Designed the Sentinel SIEM, the partner SFTP platform and the runbooks and DR procedures the team works from.',
-    ],
-  },
-  {
-    role: 'Implementation Engineer',
-    org: 'ProgressSoft, BEAC SYSTAC2 programme, Cameroon',
-    dates: 'Aug 2023 to May 2026',
-    points: [
-      'Deployed and ran the bare-metal, multi-cluster Kubernetes platform for regional payment systems.',
-      'Investigated ACH clearing incidents, built diagnostic tooling and fixed production defects including a billing-service memory leak.',
-    ],
-  },
-  {
-    role: 'DevOps & Cloud Engineer',
-    org: 'Camsol Technologies UG, Baden-Württemberg (remote)',
-    dates: 'Jul 2021 to Aug 2023',
-    points: [
-      'Split a monolith into Docker microservices on a Swarm cluster and automated its delivery pipelines.',
-      'Wrote data migrations with pre-flight health checks and rollback, and introduced CDN and caching.',
-    ],
-  },
-];
-
-const toolbox = [
-  { group: 'Kubernetes and containers', items: 'GKE, K3s, Docker, Helm, Istio, Cilium, Harbor' },
-  { group: 'Delivery', items: 'ArgoCD, Argo Rollouts, GitHub Actions, GitLab CI, Bitbucket Pipelines' },
-  { group: 'Infrastructure as code', items: 'Terraform (HCP), Ansible' },
-  { group: 'Clouds', items: 'GCP, Hetzner Cloud, Azure, bare metal' },
-  { group: 'Observability', items: 'OpenTelemetry, SigNoz, Prometheus, Grafana' },
-  { group: 'Security', items: 'Microsoft Sentinel, PKI and X.509, TLS, RBAC, secrets management' },
-  { group: 'Data and messaging', items: 'PostgreSQL, Oracle RAC and Data Guard, ActiveMQ Artemis' },
-  { group: 'Languages', items: 'Bash, Python, SQL, Java' },
-];
 ---
 
-<Base title={title} description={description} canonical="/">
+<Base
+  title="About me"
+  description="Lowe Mbonda, Senior DevOps engineer: Kubernetes platforms on GCP, Hetzner and bare metal, GitOps, canary releases, observability and security monitoring."
+>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
-  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="hero">
-    <div class="wrap">
-      <h1>Lowe Mbonda</h1>
-      <p class="role">Senior DevOps engineer</p>
-      <p class="pitch">
-        I build and run Kubernetes platforms that ship safely, stay observable and cost less. Five
-        years across SaaS and regulated banking, from GKE to bare metal.
-      </p>
-      <div class="actions">
-        <a class="btn" href={`mailto:${email}`}>Email me</a>
-        <a href={cv} download>Download CV (PDF)</a>
-        <a href="https://github.com/lowesilvan">GitHub</a>
-        <a href="https://www.linkedin.com/in/lowesilvan/">LinkedIn</a>
+  <section class="home">
+    <div class="home-card">
+      <div class="profile">
+        <Image
+          class="photo"
+          src={me}
+          alt={`Portrait of ${profile.name}`}
+          width={220}
+          densities={[1, 2]}
+          loading="eager"
+        />
+        <h1 class="name">{firstName}<br />{lastName}</h1>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="typed">
+          <span class="sr-only">{profile.role}</span>
+          <span aria-hidden="true" data-typed data-roles={JSON.stringify(typedRoles)}>{profile.role}</span>
+        </p>
+        <div class="touch">
+          <p>Get in touch</p>
+          <SocialLinks />
+        </div>
       </div>
 
-      <figure class="rollout" aria-label="A canary rollout replacing the 2020 version of Lowe with the 2026 version">
-        <div class="rollout-head">
-          <span>rollout/lowe-mbonda</span>
-          <span class="rollout-status" data-status>Promoted, healthy</span>
+      <div class="intro">
+        <p class="hello" aria-hidden="true">Hello</p>
+        <p>
+          I'm Lowe, a Senior DevOps Engineer with 5+ years running production Kubernetes platforms
+          across SaaS and regulated banking, from GKE and Hetzner Cloud to bare metal.
+        </p>
+        <p>
+          I build platforms that ship safely and stay observable: GitOps with canary releases,
+          infrastructure as code, cloud cost optimization, and monitoring that catches problems
+          before users do.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href={`${base}/resume/`}>Resume</a>
+          <a class="btn btn-outline" href={`${base}/projects/`}>Projects</a>
         </div>
-        <div class="bar" aria-hidden="true">
-          <div class="bar-canary" data-bar></div>
-        </div>
-        <ul class="revisions">
-          <li>
-            <span class="swatch" style="background: var(--canary)"></span>
-            <span>2026 senior devops engineer</span>
-            <span class="weight" data-canary>100%</span>
-          </li>
-          <li class="is-retired" data-stable-row>
-            <span class="swatch" style="background: var(--stable)"></span>
-            <span>2020 front-end developer</span>
-            <span class="weight" data-stable>0%</span>
-          </li>
-        </ul>
-      </figure>
+      </div>
     </div>
-  </header>
-
-  <main id="main">
-    <section class="section" aria-labelledby="impact">
-      <div class="wrap">
-        <h2 id="impact">Impact</h2>
-        <dl class="impact">
-          {impact.map((i) => (
-            <div>
-              <dt>{i.figure}</dt>
-              <dd>{i.text}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="about">
-      <div class="wrap">
-        <h2 id="about">About</h2>
-        <div class="about body">
-          <div>
-            <p class="lede">
-              I started out building front ends, got curious about where the code went after the
-              merge, and never came back. Today I look after the platforms other engineers deploy to:
-              clusters, pipelines, monitoring and the security tooling around them.
-            </p>
-            <p class="lede">
-              I like boring infrastructure: everything in Git, changes that roll out gradually, alerts
-              that mean something and runbooks that let the next person fix it at 3am without me.
-            </p>
-          </div>
-          <Image class="portrait" src={me} alt="Lowe Mbonda" width={160} densities={[1, 2]} loading="lazy" />
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="work">
-      <div class="wrap">
-        <h2 id="work">Selected work</h2>
-        <div class="cases body">
-          {cases.map((c) => (
-            <article class="case">
-              <h3>{c.title}</h3>
-              <p class="case-where">{c.where}</p>
-              <p>{c.body}</p>
-              {c.points && (
-                <ul>
-                  {c.points.map((p) => <li>{p}</li>)}
-                </ul>
-              )}
-              {c.result && <p class="case-result">{c.result}</p>}
-              <p class="stack">{c.stack}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="experience">
-      <div class="wrap">
-        <h2 id="experience">Experience</h2>
-        <ol class="timeline body">
-          {jobs.map((j) => (
-            <li class="job">
-              <h3>{j.role}</h3>
-              <p class="job-meta">{j.org}, {j.dates}</p>
-              <ul>
-                {j.points.map((p) => <li>{p}</li>)}
-              </ul>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="toolbox">
-      <div class="wrap">
-        <h2 id="toolbox">Toolbox</h2>
-        <dl class="toolbox body">
-          {toolbox.map((t) => (
-            <div>
-              <dt>{t.group}</dt>
-              <dd>{t.items}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="community">
-      <div class="wrap">
-        <h2 id="community">Community and education</h2>
-        <div class="body">
-          <p class="lede">
-            I co-founded CloudOps Learning, a community that helps aspiring DevOps engineers in
-            Cameroon close the gap to their first role, and run workshops on Kubernetes and secrets
-            management.
-          </p>
-          <p class="lede">
-            BSc in Computer Engineering, University of Buea, 2021. I work in English and French.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="contact">
-      <div class="wrap">
-        <h2 id="contact">Contact</h2>
-        <div class="body">
-          <p class="lede">
-            Need a platform built, rescued or made cheaper? Email me at{' '}
-            <a href={`mailto:${email}`}>{email}</a> or find me on{' '}
-            <a href="https://www.linkedin.com/in/lowesilvan/">LinkedIn</a>.
-          </p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap">
-      <span>Lowe Mbonda</span>
-      <span>
-        Built with Astro, deployed to GitHub Pages by GitHub Actions.{' '}
-        <a href="https://github.com/lowesilvan/portfolio">Source</a>
-      </span>
-    </div>
-  </footer>
-
-  <script>
-    const steps = [
-      { weight: 0, status: 'Progressing: canary starting' },
-      { weight: 10, status: 'Progressing: canary at 10%' },
-      { weight: 50, status: 'Paused: analysis running' },
-      { weight: 100, status: 'Promoted, healthy' },
-    ];
-    const bar = document.querySelector<HTMLElement>('[data-bar]')!;
-    const status = document.querySelector('[data-status]')!;
-    const canary = document.querySelector('[data-canary]')!;
-    const stable = document.querySelector('[data-stable]')!;
-    const stableRow = document.querySelector('[data-stable-row]')!;
-
-    const show = (s: (typeof steps)[number]) => {
-      bar.style.setProperty('--weight', `${s.weight}%`);
-      status.textContent = s.status;
-      canary.textContent = `${s.weight}%`;
-      stable.textContent = `${100 - s.weight}%`;
-      stableRow.classList.toggle('is-retired', s.weight === 100);
-    };
-
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      // Jump to 0% without animating down from the server-rendered 100%.
-      bar.style.transition = 'none';
-      show(steps[0]);
-      bar.offsetWidth;
-      bar.style.transition = '';
-      steps.slice(1).forEach((s, i) => setTimeout(() => show(s), 700 + i * 1300));
-    }
-  </script>
+  </section>
 </Base>
+
+<style>
+  .home {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 1.5rem 16px 3rem;
+  }
+
+  /* Beige block behind the left half of the card, as in the original design. */
+  .home::before {
+    content: '';
+    position: absolute;
+    inset: 0 58% 0 0;
+    z-index: -1;
+    background: var(--beige);
+  }
+
+  .home-card {
+    display: flex;
+    width: 100%;
+    max-width: 760px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+  }
+
+  .profile {
+    flex: 1 1 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--beige-light);
+    text-align: center;
+  }
+
+  .photo {
+    width: 220px;
+    height: 233px;
+    margin: 1.5rem auto;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .name {
+    font-size: 27px;
+    font-weight: 300;
+    line-height: 1.2;
+  }
+
+  .rule {
+    width: 60px;
+    height: 5px;
+    margin: 1rem 0 1.25rem;
+    background: var(--blue);
+  }
+
+  .typed {
+    min-height: 2.6em;
+    padding: 0 1rem;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+  }
+
+  [data-typed]::after {
+    content: '|';
+    font-weight: 400;
+  }
+
+  .touch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    width: 100%;
+    margin-top: auto;
+    padding: 0.6rem 1rem;
+    background: var(--ivory);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .intro {
+    flex: 1 1 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .hello {
+    font-size: clamp(64px, 9vw, 100px);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: auto;
+  }
+
+  @media (max-width: 720px) {
+    .home::before {
+      inset: 30% 0 0 0;
+    }
+
+    .home-card {
+      flex-direction: column;
+      max-width: 420px;
+    }
+
+    .intro {
+      padding: 1.5rem;
+    }
+
+    .actions .btn {
+      flex: 1;
+      padding-inline: 1rem;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .photo {
+      width: 180px;
+      height: 190px;
+    }
+  }
+</style>
+
+<script>
+  const el = document.querySelector<HTMLElement>('[data-typed]')!;
+  const roles: string[] = JSON.parse(el.dataset.roles!);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  async function type() {
+    for (let i = 0; ; i = (i + 1) % roles.length) {
+      const role = roles[i];
+      for (let n = 1; n <= role.length; n++) {
+        el.textContent = role.slice(0, n);
+        await sleep(70);
+      }
+      await sleep(2500);
+      for (let n = role.length; n >= 0; n--) {
+        el.textContent = role.slice(0, n);
+        await sleep(35);
+      }
+      await sleep(300);
+    }
+  }
+
+  if (!reduced) type();
+</script>
