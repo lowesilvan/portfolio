@@ -105,4 +105,10 @@ const current = Astro.url.pathname.replace(/\/?$/, '/');
       font-size: 0.8rem;
     }
   }
+
+  @media print {
+    .nav {
+      display: none;
+    }
+  }
 </style>

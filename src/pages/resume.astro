@@ -2,19 +2,25 @@
 import Base from '../layouts/Base.astro';
 import PageHeading from '../components/PageHeading.astro';
 import { cvUrl, profile } from '../data/profile';
-import { community, education, jobs, skills } from '../data/resume';
+import { community, education, jobs, skills, summary } from '../data/resume';
 
 ---
 
 <Base
   title="Resume"
-  description={`Experience, skills and education of ${profile.name}: DevOps engineer at Repareo, previously on the BEAC SYSTAC2 central bank payments programme.`}
+  description={`Experience, skills and education of ${profile.name}: DevOps engineer across SaaS and regulated payments platforms.`}
 >
   <section class="page">
     <div class="page-inner">
       <div class="page-intro">
         <PageHeading title="Resume" />
       </div>
+
+      <header class="print-header">
+        <h2>{profile.name}, {profile.role}</h2>
+        <p>{profile.email} | linkedin.com/in/lowesilvan | github.com/lowesilvan</p>
+        <p>{summary}</p>
+      </header>
 
       <div class="section-head">
         <h2>Experience</h2>
@@ -132,6 +138,57 @@ import { community, education, jobs, skills } from '../data/resume';
 
   .languages {
     margin-top: 1rem;
+  }
+
+  .print-header {
+    display: none;
+  }
+
+  @media print {
+    .page-intro,
+    .section-head .btn {
+      display: none;
+    }
+
+    .print-header {
+      display: block;
+    }
+
+    .print-header h2 {
+      font-size: 20px;
+    }
+
+    .print-header p + p {
+      margin-top: 0.5rem;
+    }
+
+    .section-head {
+      margin: 1rem 0 0.4rem;
+      padding: 0;
+      break-after: avoid;
+    }
+
+    .meta {
+      font-size: 11px;
+    }
+
+    h3 {
+      font-size: 12px;
+    }
+
+    .section-head h2 {
+      font-size: 15px;
+    }
+
+    .entry,
+    .skills {
+      font-size: 10.5px;
+      break-inside: avoid;
+    }
+
+    .dates {
+      font-size: 13px;
+    }
   }
 
   @media (max-width: 720px) {
