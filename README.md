@@ -15,4 +15,5 @@ The CV PDF in `public/` is printed from the resume page, so update `src/data/res
 ```sh
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
   --print-to-pdf=public/lowe-mbonda-cv.pdf http://localhost:4321/resume/
+cp public/lowe-mbonda-cv.pdf public/portfolio/  # old URL from before the site moved to the root
 ```

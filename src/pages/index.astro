@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import { profile, typedRoles } from '../data/profile';
-import me from '../assets/me.webp';
+import me from '../assets/me.jpg';
 
 const [firstName, lastName] = profile.name.split(' ');
 
@@ -33,8 +33,10 @@ const person = {
           class="photo"
           src={me}
           alt={`Portrait of ${profile.name}`}
-          width={220}
-          densities={[1, 2]}
+          width={233}
+          height={233}
+          densities={[1, 2, 3]}
+          quality={90}
           loading="eager"
         />
         <h1 class="name">{firstName}<br />{lastName}</h1>
