@@ -32,8 +32,8 @@ export const projects: Project[] = [
     title: 'Bringing a hand-built production cluster under code',
     context: 'Repareo, self-managed K3s on Hetzner Cloud',
     description:
-      "Pinned Ansible variables to the live production cluster and ran the playbooks from CI in check mode on every push until they reported zero drift, then added a gated apply path. Cloud resources come from Terraform, and Ansible no longer runs from anyone's laptop.",
-    outcome: 'Zero drift on production without touching running workloads; upgrades now go through code review.',
+      "Pinned Ansible variables to the live production cluster and ran the playbooks from CI in check mode on every push until they reported zero drift, then added a manual apply path. Cloud resources come from Terraform, and Ansible no longer runs from anyone's laptop.",
+    outcome: 'Zero drift on production without touching running workloads; production changes now go through CI.',
     technologies: 'Terraform HCP, Ansible, K3s, Cilium, Traefik, GitHub Actions',
   },
   {
@@ -57,7 +57,7 @@ export const projects: Project[] = [
       'Implemented ISO 20022 message signing and owned the participant certificate lifecycle end to end.',
       'Wrote the 2,600-line deployment and operations manual.',
     ],
-    outcome: 'Load-tested for 400M+ transactions a year.',
+    outcome: 'Load and performance testing for systems processing 400M+ transactions a year.',
     technologies: 'K3s, Istio, ArgoCD, F5, ActiveMQ Artemis, Oracle RAC, PKI, SigNoz',
   },
   {
@@ -66,6 +66,6 @@ export const projects: Project[] = [
     description:
       'Built a multi-tenant SFTP platform with chroot isolation, SFTP-only accounts, encryption in transit and at rest, automated ingestion and an onboarding runbook.',
     outcome: 'Partners exchange files without access to anything else.',
-    technologies: 'GCP, OpenSSH, Cloud Storage, Terraform',
+    technologies: 'GCP, OpenSSH, Cloud Storage',
   },
 ];

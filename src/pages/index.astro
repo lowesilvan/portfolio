@@ -14,7 +14,7 @@ const person = {
   name: profile.name,
   jobTitle: profile.role,
   email: `mailto:${profile.email}`,
-  url: 'https://lowesilvan.github.io/portfolio/',
+  url: new URL(`${base}/`, Astro.site).href,
   sameAs: [profile.github, profile.linkedin],
   alumniOf: 'University of Buea',
   knowsLanguage: ['English', 'French'],
@@ -23,7 +23,7 @@ const person = {
 
 <Base
   title="About me"
-  description="Lowe Mbonda, Senior DevOps engineer: Kubernetes platforms on GCP, Hetzner and bare metal, GitOps, canary releases, observability and security monitoring."
+  description={`${profile.name}, Senior DevOps engineer: Kubernetes platforms on GCP, Hetzner and bare metal, GitOps, canary releases, observability and security monitoring.`}
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
 
@@ -78,7 +78,6 @@ const person = {
     padding: 1.5rem 16px 3rem;
   }
 
-  /* Beige block behind the left half of the card, as in the original design. */
   .home::before {
     content: '';
     position: absolute;

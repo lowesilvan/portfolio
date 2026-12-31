@@ -29,7 +29,8 @@ export const jobs: Job[] = [
     points: [
       'Deployed and operated a bare-metal, multi-cluster K3s platform with F5 load balancing and GitOps via ArgoCD and Istio.',
       'Wrote the 2,600-line production deployment and operations manual.',
-      'Configured and load-tested ActiveMQ Artemis high availability for systems processing 400M+ transactions a year.',
+      'Configured ActiveMQ Artemis high availability across several topologies to choose the production setup.',
+      'Ran load and performance testing for systems processing 400M+ transactions a year.',
       'Implemented TLS multi-tenant messaging and ISO 20022 message signing; owned the participant certificate lifecycle.',
       'Investigated ACH clearing incidents and fixed production defects, including a billing-service memory leak.',
     ],

@@ -1,25 +1,24 @@
 ---
-import github from '@fortawesome/fontawesome-free/svgs/brands/github.svg?raw';
-import linkedin from '@fortawesome/fontawesome-free/svgs/brands/linkedin-in.svg?raw';
-import envelope from '@fortawesome/fontawesome-free/svgs/solid/envelope.svg?raw';
+import github from '../assets/icons/github.svg?raw';
+import linkedin from '../assets/icons/linkedin-in.svg?raw';
+import envelope from '../assets/icons/envelope.svg?raw';
 
 const icons = { github, linkedin, envelope };
 
 interface Props {
   name: keyof typeof icons;
-  size?: number;
 }
 
-const { name, size = 20 } = Astro.props;
+const { name } = Astro.props;
 ---
 
-<span class="icon" style={`--size: ${size}px`} aria-hidden="true" set:html={icons[name]} />
+<span class="icon" aria-hidden="true" set:html={icons[name]} />
 
 <style>
   .icon {
     display: inline-flex;
-    width: var(--size);
-    height: var(--size);
+    width: 20px;
+    height: 20px;
   }
 
   .icon :global(svg) {

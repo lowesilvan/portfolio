@@ -2,9 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PageHeading from '../components/PageHeading.astro';
-import { profile } from '../data/profile';
+import { cvUrl, profile } from '../data/profile';
 
-const cv = `${import.meta.env.BASE_URL}/${profile.cvFile}`;
 const channels = [
   { icon: 'envelope', label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
   { icon: 'linkedin', label: 'LinkedIn', value: 'in/lowesilvan', href: profile.linkedin },
@@ -12,7 +11,7 @@ const channels = [
 ] as const;
 ---
 
-<Base title="Contact" description="Get in touch with Lowe Mbonda by email or LinkedIn.">
+<Base title="Contact" description={`Get in touch with ${profile.name} by email or LinkedIn.`}>
   <section class="page">
     <div class="page-inner">
       <div class="page-intro">
@@ -25,7 +24,7 @@ const channels = [
           {
             channels.map((c) => (
               <li>
-                <Icon name={c.icon} size={22} />
+                <Icon name={c.icon} />
                 <span class="label">{c.label}</span>
                 <a href={c.href}>{c.value}</a>
               </li>
@@ -34,7 +33,7 @@ const channels = [
         </ul>
         <div class="actions">
           <a class="btn btn-primary" href={`mailto:${profile.email}`}>Send an email</a>
-          <a class="btn btn-outline" href={cv} download>Download CV</a>
+          <a class="btn btn-outline" href={cvUrl} download>Download CV</a>
         </div>
       </div>
     </div>
@@ -55,7 +54,7 @@ const channels = [
 
   li {
     display: grid;
-    grid-template-columns: 22px 6rem 1fr;
+    grid-template-columns: 20px 6rem 1fr;
     align-items: center;
     gap: 1rem;
   }
@@ -82,7 +81,7 @@ const channels = [
 
   @media (max-width: 420px) {
     li {
-      grid-template-columns: 22px 1fr;
+      grid-template-columns: 20px 1fr;
     }
 
     li a {

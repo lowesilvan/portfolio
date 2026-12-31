@@ -1,15 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeading from '../components/PageHeading.astro';
-import { profile } from '../data/profile';
+import { cvUrl, profile } from '../data/profile';
 import { community, education, jobs, skills } from '../data/resume';
 
-const cv = `${import.meta.env.BASE_URL}/${profile.cvFile}`;
 ---
 
 <Base
   title="Resume"
-  description="Experience, skills and education of Lowe Mbonda, Senior DevOps engineer at Repareo, previously on the BEAC SYSTAC2 central bank payments programme."
+  description={`Experience, skills and education of ${profile.name}: DevOps engineer at Repareo, previously on the BEAC SYSTAC2 central bank payments programme.`}
 >
   <section class="page">
     <div class="page-inner">
@@ -19,7 +18,7 @@ const cv = `${import.meta.env.BASE_URL}/${profile.cvFile}`;
 
       <div class="section-head">
         <h2>Experience</h2>
-        <a class="btn btn-primary" href={cv} download>Download CV</a>
+        <a class="btn btn-primary" href={cvUrl} download>Download CV</a>
       </div>
 
       {

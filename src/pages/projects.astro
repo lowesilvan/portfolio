@@ -7,7 +7,7 @@ import { projects } from '../data/projects';
 
 <Base
   title="Projects"
-  description="Selected platform, security and reliability work by Lowe Mbonda: GitOps and canary releases, a Sentinel SIEM, Kubernetes under code, and a central bank payments platform."
+  description={`Selected platform, security and reliability work by ${profile.name}: GitOps and canary releases, a Sentinel SIEM, Kubernetes under code, and a central bank payments platform.`}
 >
   <section class="page">
     <div class="page-inner">
@@ -58,6 +58,13 @@ import { projects } from '../data/projects';
     font-size: 20px;
     font-weight: 700;
     line-height: 1.3;
+  }
+
+  .underline-heading {
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    margin-top: 1.2rem;
   }
 
   .context {

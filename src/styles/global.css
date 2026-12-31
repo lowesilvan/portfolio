@@ -2,13 +2,12 @@
   --beige: #e6dace;
   --beige-light: #f4ece6;
   --ivory: #fffff0;
-  --blue: #007bff;
+  --blue: #0069d9;
   --blue-light: #3395ff;
   --ink: #000;
   --muted: #4a4a4a;
   --white: #fff;
   --shadow: -5px 5px 5px 5px rgba(212, 208, 208, 0.6);
-  --nav-height: 112px;
 }
 
 *,
@@ -78,7 +77,6 @@ svg {
   padding: 8px 12px;
 }
 
-/* Blue square that marks the brand and page headings. */
 .square {
   flex: none;
   width: 0.65em;
@@ -143,13 +141,6 @@ svg {
 
 .panel + .panel {
   margin-top: 2.5rem;
-}
-
-.underline-heading {
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: underline;
-  margin-top: 1.2rem;
 }
 
 .bullets {
