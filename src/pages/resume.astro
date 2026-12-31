@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeading from '../components/PageHeading.astro';
+import { cvUrl, profile } from '../data/profile';
+import { community, education, jobs, skills } from '../data/resume';
+
+---
+
+<Base
+  title="Resume"
+  description={`Experience, skills and education of ${profile.name}: DevOps engineer at Repareo, previously on the BEAC SYSTAC2 central bank payments programme.`}
+>
+  <section class="page">
+    <div class="page-inner">
+      <div class="page-intro">
+        <PageHeading title="Resume" />
+      </div>
+
+      <div class="section-head">
+        <h2>Experience</h2>
+        <a class="btn btn-primary" href={cvUrl} download>Download CV</a>
+      </div>
+
+      {
+        jobs.map((j) => (
+          <article class="panel entry">
+            <div class="meta">
+              <p class="dates">{j.dates}</p>
+              <h3>{j.role}</h3>
+              <p>{j.company}</p>
+              <p>{j.location}</p>
+            </div>
+            <ul class="bullets">
+              {j.points.map((p) => (
+                <li>{p}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+
+      <div class="section-head">
+        <h2>Skills</h2>
+      </div>
+      <dl class="panel skills">
+        {
+          skills.map((s) => (
+            <div>
+              <dt>{s.group}</dt>
+              <dd>{s.items}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <div class="section-head">
+        <h2>Education & community</h2>
+      </div>
+      <article class="panel entry">
+        <div class="meta">
+          <p class="dates">{education.dates}</p>
+          <h3>{education.degree}</h3>
+          <p>{education.school}</p>
+        </div>
+        <div>
+          <h3>{community.name}, {community.role}</h3>
+          <ul class="bullets">
+            {community.points.map((p) => <li>{p}</li>)}
+          </ul>
+          <p class="languages">Languages: English, French</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 2.5rem 0 1.25rem;
+    padding: 0 1rem;
+  }
+
+  .page-intro + .section-head {
+    margin-top: 0;
+  }
+
+  .section-head h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 1rem 2rem;
+    font-size: 14px;
+  }
+
+  .meta {
+    font-size: 13px;
+  }
+
+  .dates {
+    color: var(--blue);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+  }
+
+  h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem 2rem;
+    font-size: 14px;
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  .languages {
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 720px) {
+    .entry,
+    .skills {
+      grid-template-columns: 1fr;
+    }
+
+    .dates {
+      font-size: 17px;
+    }
+  }
+
+  @media (max-width: 580px) {
+    .section-head {
+      padding: 0;
+    }
+
+    .section-head h2 {
+      font-size: 1.35rem;
+    }
+  }
+</style>

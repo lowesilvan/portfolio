@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../data/profile';
+
+const links = [
+  { href: profile.linkedin, label: 'LinkedIn', icon: 'linkedin' },
+  { href: profile.github, label: 'GitHub', icon: 'github' },
+] as const;
+---
+
+<ul class="social">
+  {
+    links.map((l) => (
+      <li>
+        <a href={l.href} title={l.label} aria-label={l.label}>
+          <Icon name={l.icon} />
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .social {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  a:hover {
+    color: var(--blue);
+  }
+</style>
