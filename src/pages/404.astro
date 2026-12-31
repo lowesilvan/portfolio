@@ -1,16 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<Base title="Page not found, Lowe Mbonda" description="This page does not exist.">
+<Base title="Page not found, Lowe Mbonda" description="This page does not exist." noindex>
   <main class="hero">
     <div class="wrap">
       <h1>404</h1>
       <p class="pitch">This page does not exist. The site is a single page now.</p>
       <div class="actions">
-        <a class="btn" href={`${base}/`}>Go to the home page</a>
+        <a class="btn" href={`${import.meta.env.BASE_URL}/`}>Go to the home page</a>
       </div>
     </div>
   </main>

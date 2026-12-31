@@ -3,8 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import me from '../assets/me.webp';
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const cv = `${base}/lowe-mbonda-cv.pdf`;
+const cv = `${import.meta.env.BASE_URL}/lowe-mbonda-cv.pdf`;
 const email = 'lowesilvan@gmail.com';
 
 const title = 'Lowe Mbonda, Senior DevOps Engineer';
@@ -42,25 +41,25 @@ const cases = [
   {
     title: 'Releases that stopped causing outages',
     where: 'Repareo, SaaS for car repair booking',
-    body: 'Deployments were manual enough that a bad release meant a bad afternoon. I moved every service to GitOps with ArgoCD and put the risky ones behind Argo Rollouts canaries, so a new version takes a slice of traffic first and only gets promoted when it behaves.',
+    body: 'I moved service deployments to GitOps with ArgoCD and put the risky ones behind Argo Rollouts canaries, so a new version takes a slice of traffic first and only gets promoted when it behaves.',
     result: 'No deployment-related outage for more than 20 months.',
     stack: 'ArgoCD, Argo Rollouts, Helm, GitHub Actions, GKE, K3s',
   },
   {
     title: 'A security monitoring platform from zero',
     where: 'Repareo',
-    body: 'There was no central place to see what was happening on our servers. I designed a Microsoft Sentinel SIEM and onboarded the cloud VMs, the crawler hosts and the Kubernetes cluster through Azure Arc, Container Insights and Defender for Containers.',
+    body: 'There was no central place to see what was happening on our servers. I designed a Microsoft Sentinel SIEM and onboarded the cloud VMs, the batch job hosts and the Kubernetes cluster through Azure Arc and Container Insights.',
     points: [
       'Trimmed noisy syslog and container logs at ingestion so the bill tracks signal, not volume.',
-      'Replaced static error thresholds with spike-based detection rules that fire on real changes.',
+      'Replaced static error thresholds with spike-based detection that fires on real changes.',
     ],
-    stack: 'Microsoft Sentinel, Azure Monitor Agent, Azure Arc, KQL',
+    stack: 'Microsoft Sentinel, Azure Monitor Agent, Azure Arc, Container Insights, KQL',
   },
   {
-    title: 'A Kubernetes cluster you can rebuild from Git',
+    title: 'Bringing a hand-built production cluster under code',
     where: 'Repareo, self-managed K3s on Hetzner Cloud',
-    body: 'Cloud resources come from Terraform, and everything inside the cluster (namespaces, secrets, Helm releases) is applied by Ansible from CI, one environment at a time. Nobody runs kubectl create by hand, and production changes are checked in dry-run mode before they apply.',
-    result: 'The same pipeline sets up test and production, so drift shows up in a diff instead of an incident.',
+    body: 'The production cluster had grown by hand. I pinned Ansible variables to its live state and ran the playbooks from CI in check mode on every push until they reported zero drift, then added a gated apply path. Cloud resources come from Terraform, and Ansible no longer runs from anyone\'s laptop.',
+    result: 'Production reached zero drift without touching running workloads, so upgrades now go through code review.',
     stack: 'Terraform HCP, Ansible, K3s, Cilium, Traefik, GitHub Actions',
   },
   {
@@ -68,9 +67,9 @@ const cases = [
     where: 'Repareo, n8n automation platform',
     body: 'A stalled block volume took our n8n instance down, because the pod depended on it. I made n8n stateless: binary data moved into managed Postgres, pods run on ephemeral storage, and the volume is gone.',
     points: [
-      'Later traced failing JavaScript tasks to a 200m CPU limit shared by two task runners, then audited CPU throttling across the cluster to find other services sized the same way.',
+      'Later traced failing JavaScript tasks to a 200m CPU limit shared by two task runners, then audited CPU throttling across all 125 containers in the cluster to find other services sized the same way.',
     ],
-    stack: 'Kubernetes, n8n, PostgreSQL (Neon), Prometheus',
+    stack: 'Kubernetes, n8n, PostgreSQL (Neon), Linux cgroups',
   },
   {
     title: 'A central bank payments platform on bare metal',
@@ -97,7 +96,7 @@ const jobs = [
     org: 'Repareo GmbH, Munich (remote)',
     dates: 'Sep 2023 to present',
     points: [
-      'Provision GKE and K3s clusters with Terraform HCP; run every workload through GitOps.',
+      'Provision GKE and K3s clusters with Terraform HCP and deploy services through GitOps.',
       'Standardised OpenTelemetry tracing and metrics into SigNoz for faster incident diagnosis.',
       'Designed the Sentinel SIEM, the partner SFTP platform and the runbooks and DR procedures the team works from.',
     ],
@@ -134,7 +133,7 @@ const toolbox = [
 ];
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} canonical="/">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
   <a class="skip" href="#main">Skip to content</a>
 
@@ -153,7 +152,7 @@ const toolbox = [
         <a href="https://www.linkedin.com/in/lowesilvan/">LinkedIn</a>
       </div>
 
-      <figure class="rollout" aria-label="A canary rollout replacing the 2022 version of Lowe with the 2026 version">
+      <figure class="rollout" aria-label="A canary rollout replacing the 2020 version of Lowe with the 2026 version">
         <div class="rollout-head">
           <span>rollout/lowe-mbonda</span>
           <span class="rollout-status" data-status>Promoted, healthy</span>
@@ -169,7 +168,7 @@ const toolbox = [
           </li>
           <li class="is-retired" data-stable-row>
             <span class="swatch" style="background: var(--stable)"></span>
-            <span>2022 front-end developer</span>
+            <span>2020 front-end developer</span>
             <span class="weight" data-stable>0%</span>
           </li>
         </ul>
@@ -312,26 +311,26 @@ const toolbox = [
       { weight: 50, status: 'Paused: analysis running' },
       { weight: 100, status: 'Promoted, healthy' },
     ];
-    const bar = document.querySelector<HTMLElement>('[data-bar]');
-    const status = document.querySelector('[data-status]');
-    const canary = document.querySelector('[data-canary]');
-    const stable = document.querySelector('[data-stable]');
-    const stableRow = document.querySelector('[data-stable-row]');
+    const bar = document.querySelector<HTMLElement>('[data-bar]')!;
+    const status = document.querySelector('[data-status]')!;
+    const canary = document.querySelector('[data-canary]')!;
+    const stable = document.querySelector('[data-stable]')!;
+    const stableRow = document.querySelector('[data-stable-row]')!;
 
     const show = (s: (typeof steps)[number]) => {
-      bar?.style.setProperty('--weight', `${s.weight}%`);
-      if (status) status.textContent = s.status;
-      if (canary) canary.textContent = `${s.weight}%`;
-      if (stable) stable.textContent = `${100 - s.weight}%`;
-      stableRow?.classList.toggle('is-retired', s.weight === 100);
+      bar.style.setProperty('--weight', `${s.weight}%`);
+      status.textContent = s.status;
+      canary.textContent = `${s.weight}%`;
+      stable.textContent = `${100 - s.weight}%`;
+      stableRow.classList.toggle('is-retired', s.weight === 100);
     };
 
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       // Jump to 0% without animating down from the server-rendered 100%.
-      if (bar) bar.style.transition = 'none';
+      bar.style.transition = 'none';
       show(steps[0]);
-      bar?.offsetWidth;
-      if (bar) bar.style.transition = '';
+      bar.offsetWidth;
+      bar.style.transition = '';
       steps.slice(1).forEach((s, i) => setTimeout(() => show(s), 700 + i * 1300));
     }
   </script>
