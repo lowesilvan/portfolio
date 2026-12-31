@@ -6,6 +6,6 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/lowesilvan/',
 };
 
-export const cvUrl = `${import.meta.env.BASE_URL}/lowe-mbonda-cv.pdf`;
+export const cvUrl = '/lowe-mbonda-cv.pdf';
 
 export const typedRoles = [profile.role, 'Kubernetes & GitOps', 'Cloud & Observability'];

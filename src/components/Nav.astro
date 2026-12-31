@@ -1,18 +1,17 @@
 ---
 import { profile } from '../data/profile';
 
-const base = import.meta.env.BASE_URL;
 const links = [
-  { href: `${base}/`, label: 'About me' },
-  { href: `${base}/projects/`, label: 'Projects' },
-  { href: `${base}/resume/`, label: 'Resume' },
-  { href: `${base}/contact/`, label: 'Contact' },
+  { href: '/', label: 'About me' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/resume/', label: 'Resume' },
+  { href: '/contact/', label: 'Contact' },
 ];
 const current = Astro.url.pathname.replace(/\/?$/, '/');
 ---
 
 <header class="nav">
-  <a class="brand" href={`${base}/`}><span class="square"></span>{profile.name}</a>
+  <a class="brand" href="/"><span class="square"></span>{profile.name}</a>
   <nav aria-label="Main">
     <ul>
       {
